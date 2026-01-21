@@ -6,7 +6,6 @@ meta:
     进入我的页面
 
 config:
-  platform: android | ios
   app: 希望学
   precondition:
     logged_in: true

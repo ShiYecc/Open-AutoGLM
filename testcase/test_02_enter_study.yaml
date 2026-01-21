@@ -6,7 +6,6 @@ meta:
     进入学习页面
 
 config:
-  platform: android | ios
   app: 希望学
   precondition:
     logged_in: true
@@ -43,3 +42,8 @@ assert:
       - { by: text, value: 我的课程 }
       - { by: text, value: 任务 }
       - { by: text, value: 课程表 }
+
+post_actions:
+  - action: terminate_app
+    params:
+      app: 希望学

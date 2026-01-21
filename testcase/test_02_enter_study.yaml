@@ -1,0 +1,45 @@
+meta:
+  id: 01
+  name: enter_Myhome
+  description: >
+    已登录状态下，启动 App，
+    进入学习页面
+
+config:
+  platform: android | ios
+  app: 希望学
+  precondition:
+    logged_in: true
+
+steps:
+  - step_id: 1
+    action: launch_app
+    params:
+      app: 希望学
+    wait:
+      seconds: 4
+
+  - step_id: 2
+    action: find
+    params:
+      value:
+        - 学习
+    wait:
+      seconds: 2
+
+
+  - step_id: 3
+    action: click
+    params:
+      value:
+        - 学习
+    wait:
+      seconds: 2
+
+assert:
+  type: exist
+  params:
+    any_of:
+      - { by: text, value: 我的课程 }
+      - { by: text, value: 任务 }
+      - { by: text, value: 课程表 }
